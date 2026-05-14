@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Festin Royal | Gastronomie Africaine à Cotonou</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #E64A19;
+            --secondary: #D4AF37;
+            --dark: #3E2723;
+            --light: #FFFDE7;
+            --text: #212121;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transition: all 0.8s ease-out;
+            transform: translateY(20px);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        header {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1514327605112-b887c0e61c0a?auto=format&fit=crop&q=80&w=1920') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        header h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            animation: fadeIn 1s ease-out;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-whatsapp:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: transparent;
+            transition: background 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: var(--dark);
+            padding: 10px 50px;
+        }
+
+        nav .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul a {
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Menu Styles */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            border-bottom: 4px solid var(--secondary);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .menu-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .menu-item:hover .menu-img img {
+            transform: scale(1.1);
+        }
+
+        .menu-info {
+            padding: 25px;
+            flex-grow: 1;
+        }
+
+        .menu-info h3 {
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        .menu-price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-top: 15px;
+            display: block;
+        }
+
+        /* Gallery Styles */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            height: 250px;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Mobile Auto-Scroll Viewport */
+        @media (max-width: 768px) {
+            .autoscroll-container {
+                height: auto;
+                overflow: hidden;
+                position: relative;
+                border: 2px solid var(--secondary);
+                border-radius: 15px;
+                padding: 10px 0;
+            }
+
+            .autoscroll-content {
+                display: flex;
+                flex-direction: row;
+                gap: 20px;
+                position: relative;
+                width: max-content;
+                left: 0;
+                transition: transform 0.8s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+            }
+
+            .menu-grid, .gallery-grid {
+                display: flex;
+                flex-direction: row;
+                flex-wrap: nowrap;
+                padding: 0 10px;
+            }
+
+            .menu-item {
+                flex: 0 0 calc(100vw - 60px); /* Show one item at a time */
+                margin: 0;
+            }
+
+            .gallery-item {
+                flex: 0 0 calc(100vw - 60px); /* Show one photo at a time */
+                margin: 0;
+            }
+        }
+
+        /* Other Sections */
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            border: 10px solid var(--secondary);
+        }
+
+        .about-image img {
+            width: 100%;
+            display: block;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .contact-form button {
+            background: var(--dark);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 10% 20px;
+            text-align: center;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: white;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .menu-toggle { display: block; }
+            .contact-content { grid-template-columns: 1fr; }
+            header h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <a href="#" class="logo">Le Festin Royal</a>
+        <div class="menu-toggle">☰</div>
+        <ul id="nav-menu">
+            <li><a href="#home">Accueil</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">À Propos</a></li>
+            <li><a href="#gallery">Galerie</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header id="home">
+        <h1>Le Festin Royal</h1>
+        <p>L'excellence de la gastronomie africaine au cœur de Cotonou. Une fusion de traditions ancestrales et de raffinement moderne.</p>
+        <a href="https://wa.me/22900000000" class="btn-whatsapp">Réserver sur WhatsApp</a>
+    </header>
+
+    <section id="menu" class="reveal">
+        <div class="section-title">
+            <h2>Notre Menu Signature</h2>
+            <p>Un voyage culinaire à travers les plus grandes saveurs du continent.</p>
+        </div>
+        <div id="menu-scroll-container" class="autoscroll-container">
+            <div id="menu-scroll-content" class="autoscroll-content menu-grid">
+                <!-- Items will be duplicated by JS for seamless loop -->
+                <div class="menu-item">
+                    <div class="menu-img"><img src="https://images.unsplash.com/photo-1547573854-74d2a71d0826?auto=format&fit=crop&w=600" alt="Thieboudienne"></div>
+                    <div class="menu-info">
+                        <h3>Thieboudienne Royal</h3>
+                        <p>Le plat national sénégalais revisité avec du mérou frais et légumes fondants.</p>
+                        <span class="menu-price">7.500 FCFA</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-img"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600" alt="Ndolé"></div>
+                    <div class="menu-info">
+                        <h3>Ndolé au Capitaine</h3>
+                        <p>Feuilles de Ndolé du Cameroun et crevettes sauvages.</p>
+                        <span class="menu-price">8.500 FCFA</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-img"><img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?auto=format&fit=crop&w=600" alt="Mafé"></div>
+                    <div class="menu-info">
+                        <h3>Mafé de Bœuf</h3>
+                        <p>Mijoté de bœuf dans une sauce onctueuse à la cacahuète.</p>
+                        <span class="menu-price">6.500 FCFA</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-img"><img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600" alt="Attiéké"></div>
+                    <div class="menu-info">
+                        <h3>Attiéké & Poisson</h3>
+                        <p>Semoule de manioc et carpe braisée au feu de bois.</p>
+                        <span class="menu-price">7.000 FCFA</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-img"><img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=600" alt="Yassa"></div>
+                    <div class="menu-info">
+                        <h3>Yassa au Poulet</h3>
+                        <p>Poulet mariné au citron vert et oignons confits.</p>
+                        <span class="menu-price">6.000 FCFA</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-img"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600" alt="Igname"></div>
+                    <div class="menu-info">
+                        <h3>Igname Pilée du Bénin</h3>
+                        <p>La texture parfaite accompagnée d'une sauce gousse.</p>
+                        <span class="menu-price">8.000 FCFA</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" style="background-color: #f9f4ef;" class="reveal">
+        <div class="about-container">
+            <div class="about-text">
+                <h2>Notre Histoire</h2>
+                <p>Situé à Haie Vive, <strong>Le Festin Royal</strong> célèbre l'héritage gastronomique de l'Afrique dans un cadre raffiné à Cotonou.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800" alt="Restaurant">
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="reveal">
+        <div class="section-title">
+            <h2>Galerie Royale</h2>
+            <p>Découvrez notre univers en images.</p>
+        </div>
+        <div id="gallery-scroll-container" class="autoscroll-container">
+            <div id="gallery-scroll-content" class="autoscroll-content gallery-grid">
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1547573854-74d2a71d0826?auto=format&fit=crop&w=500" alt="1"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=500" alt="2"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?auto=format&fit=crop&w=500" alt="3"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=500" alt="4"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=500" alt="5"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=500" alt="6"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="reveal">
+        <div class="section-title">
+            <h2>Contact</h2>
+        </div>
+        <div class="contact-content">
+            <div class="contact-info">
+                <h3>Le Festin Royal</h3>
+                <p>📍 Haie Vive, Cotonou, Bénin</p>
+                <p>📞 +229 01 02 03 04</p>
+                <a href="https://wa.me/22901020304" class="btn-whatsapp">WhatsApp</a>
+            </div>
+            <form class="contact-form" id="order-form">
+                <input type="text" id="form-name" placeholder="Votre Nom" required>
+                <input type="email" id="form-email" placeholder="Votre Email" required>
+                <textarea id="form-order" rows="4" placeholder="Votre Commande (ex: 1x Thieboudienne, 2x Mafé...)" required></textarea>
+                <textarea id="form-message" rows="3" placeholder="Notes particulières ou adresse de livraison"></textarea>
+                <button type="submit">Commander via WhatsApp</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">Le Festin Royal</div>
+        <div class="footer-bottom">&copy; 2026 Le Festin Royal</div>
+    </footer>
+
+    <script>
+        // Navbar Scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            window.scrollY > 50 ? nav.classList.add('scrolled') : nav.classList.remove('scrolled');
+        });
+
+        // Reveal Animation
+        const reveal = () => {
+            document.querySelectorAll('.reveal').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 150) el.classList.add('active');
+            });
+        };
+        window.addEventListener('scroll', reveal);
+        reveal();
+
+        // Mobile Menu Toggle
+        document.querySelector('.menu-toggle').addEventListener('click', () => {
+            const menu = document.getElementById('nav-menu');
+            menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
+            if (menu.style.display === 'flex') {
+                menu.style.flexDirection = 'column';
+                menu.style.position = 'absolute';
+                menu.style.top = '100%';
+                menu.style.left = '0';
+                menu.style.width = '100%';
+                menu.style.background = 'var(--dark)';
+                menu.style.padding = '20px';
+            }
+        });
+
+        // Auto-scroll Logic for Mobile (One-by-One)
+        const initAutoScroll = (containerId, contentId) => {
+            const container = document.getElementById(containerId);
+            const content = document.getElementById(contentId);
+            
+            if (window.innerWidth <= 768) {
+                const items = content.children;
+                const itemCount = items.length;
+                let currentIndex = 0;
+                
+                // We don't necessarily need to duplicate for stepped scroll 
+                // but we need to know the width of one item + gap
+                const getStepWidth = () => {
+                    const itemWidth = items[0].offsetWidth;
+                    const gap = 20; // Matches CSS gap
+                    return itemWidth + gap;
+                };
+
+                const nextStep = () => {
+                    currentIndex++;
+                    
+                    if (currentIndex >= itemCount) {
+                        // Reset to start without animation for seamless feel or just loop back
+                        content.style.transition = 'none';
+                        currentIndex = 0;
+                        content.style.transform = `translateX(0)`;
+                        // Force reflow
+                        content.offsetHeight;
+                        content.style.transition = 'transform 0.8s cubic-bezier(0.45, 0.05, 0.55, 0.95)';
+                    } else {
+                        const offset = currentIndex * getStepWidth();
+                        content.style.transform = `translateX(-${offset}px)`;
+                    }
+                };
+
+                // Move every 3 seconds
+                setInterval(nextStep, 3000);
+                
+                container.style.pointerEvents = 'auto'; // Allow interaction if needed
+            } else {
+                content.style.transform = 'none';
+            }
+        };
+
+        window.addEventListener('load', () => {
+            initAutoScroll('menu-scroll-container', 'menu-scroll-content');
+            initAutoScroll('gallery-scroll-container', 'gallery-scroll-content');
+        });
+
+        // WhatsApp Ordering Logic
+        document.getElementById('order-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('form-name').value;
+            const order = document.getElementById('form-order').value;
+            const message = document.getElementById('form-message').value;
+            const phone = "22901020304"; // Numéro du restaurant
+            
+            let text = `Bonjour Le Festin Royal !%0A%0A`;
+            text += `*Nouvelle Commande*%0A`;
+            text += `*Nom:* ${name}%0A`;
+            text += `*Commande:* ${order}%0A`;
+            if(message) text += `*Notes:* ${message}%0A`;
+            
+            const whatsappUrl = `https://wa.me/${phone}?text=${text}`;
+            window.open(whatsappUrl, '_blank');
+        });
+    </script>
+</body>
+</html>
+  initAutoScroll('menu-scroll-container', 'menu-scroll-content');
+            initAutoScroll('gallery-scroll-container', 'gallery-scroll-content');
+        });
+    </script>
+</body>
+</html>
